@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нейро-Терминал: Восстановление Данных</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #0f0;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+
+        .terminal {
+            max-width: 800px;
+            width: 100%;
+            border: 1px solid #0f0;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.2);
+            background: rgba(0, 20, 0, 0.9);
+        }
+
+        h1 { text-align: center; text-transform: uppercase; border-bottom: 1px solid #0f0; padding-bottom: 10px; }
+
+        .text-block { line-height: 1.8; font-size: 1.1rem; }
+
+        select {
+            background: #000;
+            color: #0f0;
+            border: 1px solid #0f0;
+            font-family: inherit;
+            font-size: 1rem;
+            padding: 2px 5px;
+            cursor: pointer;
+        }
+
+        select:focus { outline: none; box-shadow: 0 0 10px #0f0; }
+
+        .correct { color: #fff; background: #080; }
+        
+        .result-btn {
+            margin-top: 30px;
+            background: #0f0;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .result-btn:hover { background: #fff; }
+
+        #final-msg { margin-top: 20px; font-weight: bold; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div class="terminal">
+        <h1>System: Neuro-Data Recovery</h1>
+        <p>> Инициализация... Данные повреждены. Восстановите ключевые термины:</p>
+        
+        <div class="text-block">
+            Современные гаджеты используют принцип 
+            <select id="q1">
+                <option value="">...</option>
+                <option value="wrong">гравитации</option>
+                <option value="right">нейропластичности</option>
+            </select>, заставляя мозг физически меняться. <br><br>
+            
+            Когда мы постоянно ждем уведомлений, наша система 
+            <select id="q2">
+                <option value="">...</option>
+                <option value="right">вознаграждения</option>
+                <option value="wrong">пищеварения</option>
+            </select> работает на пределе, выбрасывая дофамин. <br><br>
+
+            Чрезмерное использование GPS приводит к тому, что 
+            <select id="q3">
+                <option value="">...</option>
+                <option value="wrong">мозжечок</option>
+                <option value="right">гиппокамп</option>
+            </select> становится менее активным. <br><br>
+
+            Свет от экранов подавляет синтез 
+            <select id="q4">
+                <option value="">...</option>
+                <option value="right">мелатонина</option>
+                <option value="wrong">адреналина</option>
+            </select>, что разрушает архитектуру глубокого сна.
+        </div>
+
+        <button class="result-btn" onclick="checkData()">ЗАПУСТИТЬ АНАЛИЗ</button>
+        <div id="final-msg"></div>
+    </div>
+
+    <script>
+        function checkData() {
+            const answers = {
+                q1: 'right', q2: 'right', q3: 'right', q4: 'right'
+            };
+            let score = 0;
+            for (let id in answers) {
+                const el = document.getElementById(id);
+                if (el.value === answers[id]) {
+                    el.classList.add('correct');
+                    score++;
+                } else {
+                    el.classList.remove('correct');
+                }
+            }
+            
+            const msg = document.getElementById('final-msg');
+            if (score === 4) {
+                msg.innerText = "> УСПЕХ: Данные полностью восстановлены. Система стабильна.";
+                msg.style.color = "#0f0";
+            } else {
+                msg.innerText = `> ОШИБКА: Восстановлено ${score}/4 сегментов. Попробуйте снова.`;
+                msg.style.color = "#f00";
+            }
+        }
+    </script>
+</body>
+</html>
